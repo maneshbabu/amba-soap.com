@@ -1,0 +1,65 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "Your Cart";
+    var subtotal = (decimal)ViewData["Subtotal"]!;
+    var shipping = (decimal)ViewData["Shipping"]!;
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Your cart</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <div class="empty">
+                <h3>Your cart is empty</h3>
+                <p class="muted">Add a soap or two to begin your herbal ritual.</p>
+                <a class="btn" asp-controller="Products" asp-action="Index">Browse soaps</a>
+            </div>
+        }
+        else
+        {
+            <div class="cart-layout">
+                <div class="cart-list">
+                    @foreach (var item in Model)
+                    {
+                        <div class="cart-row">
+                            <div class="mini-soap" style="--from:@item.ColorFrom;--to:@item.ColorTo"></div>
+                            <div class="cart-name">
+                                <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a>
+                                <span class="muted">Rs. @item.UnitPrice.ToString("0") each</span>
+                            </div>
+                            <form asp-action="Update" method="post" class="cart-qty">
+                                <input type="hidden" name="id" value="@item.ProductId" />
+                                <input type="number" name="quantity" value="@item.Quantity" min="0" max="20" aria-label="Quantity" />
+                                <button type="submit" class="link-btn">Update</button>
+                            </form>
+                            <div class="cart-line">Rs. @item.LineTotal.ToString("0")</div>
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="id" value="@item.ProductId" />
+                                <button type="submit" class="link-btn danger" aria-label="Remove @item.Name">Remove</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+
+                <aside class="summary">
+                    <h3>Order summary</h3>
+                    <div class="sum-row"><span>Subtotal</span><span>Rs. @subtotal.ToString("0")</span></div>
+                    <div class="sum-row"><span>Shipping</span><span>@(shipping == 0 ? "Free" : "Rs. " + shipping.ToString("0"))</span></div>
+                    @if (shipping > 0)
+                    {
+                        <p class="fineprint">Add Rs. @((CartService.FreeShippingAbove - subtotal).ToString("0")) more for free shipping.</p>
+                    }
+                    <div class="sum-row total"><span>Total</span><span>Rs. @((subtotal + shipping).ToString("0"))</span></div>
+                    <a class="btn btn-block" asp-action="Checkout">Proceed to checkout</a>
+                    <a class="link-btn center" asp-controller="Products" asp-action="Index">Continue shopping</a>
+                </aside>
+            </div>
+        }
+    </div>
+</section>

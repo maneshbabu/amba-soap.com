@@ -1,0 +1,10 @@
+@* Pure CSS soap-bar illustration, coloured per product (no image files needed). *@
+@model Product
+
+<div class="soap-bar" style="--from:@Model.ColorFrom;--to:@Model.ColorTo" role="img" aria-label="@Model.Variant soap bar">
+    <div class="soap-face">
+        <span class="soap-brand">AMBA</span>
+        <span class="soap-sub">Ayurvedic</span>
+        <span class="soap-variant">@Model.Variant</span>
+    </div>
+</div>

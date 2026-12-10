@@ -1,0 +1,52 @@
+@model ContactMessage
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Say hello</p>
+        <h1>Contact us</h1>
+        <p class="lead">Questions about ingredients, bulk orders or gifting? We would love to hear from you.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <form asp-action="Index" method="post" class="form" novalidate>
+            <div class="field">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" autocomplete="name" />
+                <span asp-validation-for="Name" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" type="email" autocomplete="email" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Subject"></label>
+                <input asp-for="Subject" />
+                <span asp-validation-for="Subject" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Message"></label>
+                <textarea asp-for="Message" rows="5"></textarea>
+                <span asp-validation-for="Message" class="field-error"></span>
+            </div>
+            <button type="submit" class="btn">Send message</button>
+        </form>
+
+        <div class="panel">
+            <h3>Visit or call</h3>
+            <p><strong>Amba Ayurvedic Bath Soap</strong><br />12, Herbal Lane, Your City - 600001</p>
+            <p>Phone: +91 90000 00000<br />Email: care@ambasoap.example</p>
+            <p class="muted">Mon - Sat, 9:30 am - 6:00 pm</p>
+            <p class="fineprint">Sample contact details - replace with your real business information.</p>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScripts" />
+}

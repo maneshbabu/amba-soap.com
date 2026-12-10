@@ -1,0 +1,20 @@
+@model Product
+
+<article class="card product-card">
+    <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id" class="card-media" aria-label="@Model.Variant">
+        <partial name="_SoapBar" model="@Model" />
+    </a>
+    <div class="card-body">
+        <p class="eyebrow">@Model.Tagline</p>
+        <h3><a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Variant</a></h3>
+        <p class="muted">@Model.SkinType &middot; @Model.Weight</p>
+        <div class="card-foot">
+            <span class="price">Rs. @Model.Price.ToString("0")</span>
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                <button type="submit" class="btn btn-small">Add to cart</button>
+            </form>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Ingredients";
+    var herbs = new[]
+    {
+        ("Neem", "Azadirachta indica", "A bitter, cleansing leaf traditionally used in Indian bathing rituals."),
+        ("Tulsi", "Ocimum sanctum", "Holy basil, valued for its fresh, herbal aroma and everyday use in Indian homes."),
+        ("Sandalwood", "Santalum album", "A creamy, woody fragrance traditionally associated with calm and a soft skin feel."),
+        ("Turmeric", "Curcuma longa", "The golden spice, long used in beauty rituals for its warm colour and glow."),
+        ("Aloe vera", "Aloe barbadensis", "A cooling gel known for its light, moisturising feel."),
+        ("Vetiver (Khus)", "Chrysopogon zizanioides", "An earthy, cooling root with a deep, refreshing scent."),
+        ("Saffron", "Crocus sativus", "Precious kumkum flowers used in classic kumkumadi-style blends."),
+        ("Manjistha", "Rubia cordifolia", "A red root used traditionally in Ayurvedic skin-care preparations.")
+    };
+}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">What goes in</p>
+        <h1>Botanicals we love</h1>
+        <p class="lead">Each herb is chosen for its traditional use, its aroma and the way it feels on the skin.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid grid-4">
+            @foreach (var (name, latin, text) in herbs)
+            {
+                <div class="card herb">
+                    <div class="herb-mark">@name.Substring(0, 1)</div>
+                    <h3>@name</h3>
+                    <p class="latin">@latin</p>
+                    <p>@text</p>
+                </div>
+            }
+        </div>
+
+        <div class="panel panel-wide">
+            <h3>Base of every bar</h3>
+            <p>Our soaps are made on a base of saponified plant oils such as coconut, olive, sesame and shea butter, along with glycerin, for a creamy lather and a comfortable feel after bathing.</p>
+            <p class="fineprint">Traditional uses are described for general information only. Amba soaps are cosmetic products for external use and are not medicines.</p>
+        </div>
+    </div>
+</section>

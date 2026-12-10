@@ -1,0 +1,38 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Our Soaps";
+    var query = ViewData["Query"] as string;
+}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Shop</p>
+        <h1>Our soaps</h1>
+        <form method="get" asp-controller="Products" asp-action="Index" class="search">
+            <input type="search" name="q" value="@query" placeholder="Search by herb, e.g. neem, rose, dry skin" aria-label="Search soaps" />
+            <button type="submit" class="btn btn-small">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <div class="empty">
+                <h3>No soaps found for "@query"</h3>
+                <p class="muted">Try another herb or skin type.</p>
+                <a class="btn" asp-action="Index">Show all soaps</a>
+            </div>
+        }
+        else
+        {
+            <div class="grid grid-4">
+                @foreach (var p in Model)
+                {
+                    <partial name="_ProductCard" model="p" />
+                }
+            </div>
+        }
+    </div>
+</section>

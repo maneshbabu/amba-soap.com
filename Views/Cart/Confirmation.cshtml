@@ -1,0 +1,30 @@
+@model Order
+@{
+    ViewData["Title"] = "Order placed";
+}
+
+<section class="section">
+    <div class="container narrow">
+        <div class="confirm">
+            <div class="tick" aria-hidden="true">&#10003;</div>
+            <h1>Thank you, @Model.FullName!</h1>
+            <p class="lead">Your order <strong>@Model.OrderNumber</strong> has been received.</p>
+            <p class="muted">A confirmation would be sent to @Model.Email. Your soaps will be delivered to the address below.</p>
+
+            <div class="panel left">
+                <h3>Delivery address</h3>
+                <p>@Model.FullName<br />@Model.Address<br />@Model.City - @Model.Pincode<br />Mobile: @Model.Phone</p>
+
+                <h3>Items</h3>
+                @foreach (var item in Model.Items)
+                {
+                    <div class="sum-row"><span>@item.Name &times; @item.Quantity</span><span>Rs. @item.LineTotal.ToString("0")</span></div>
+                }
+                <div class="sum-row"><span>Shipping</span><span>@(Model.Shipping == 0 ? "Free" : "Rs. " + Model.Shipping.ToString("0"))</span></div>
+                <div class="sum-row total"><span>Total (@Model.PaymentMethod)</span><span>Rs. @Model.Total.ToString("0")</span></div>
+            </div>
+
+            <a class="btn" asp-controller="Home" asp-action="Index">Back to home</a>
+        </div>
+    </div>
+</section>

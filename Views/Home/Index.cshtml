@@ -1,0 +1,81 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Handcrafted Herbal Bathing Bars";
+}
+
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow">Inspired by Ayurveda</p>
+            <h1>Bathe in the goodness of <em>herbs</em>.</h1>
+            <p class="lead">Amba Ayurvedic Bath Soap brings neem, tulsi, sandalwood, turmeric and other time-honoured botanicals into a gentle, everyday bathing ritual.</p>
+            <div class="hero-actions">
+                <a class="btn" asp-controller="Products" asp-action="Index">Shop the soaps</a>
+                <a class="btn btn-ghost" asp-controller="Home" asp-action="About">Our story</a>
+            </div>
+            <ul class="hero-points">
+                <li>Plant-based oils</li>
+                <li>No harsh sulphates*</li>
+                <li>Small-batch made</li>
+            </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="blob"></div>
+            <div class="hero-stack">
+                <partial name="_SoapBar" model="@Model[0]" />
+                <partial name="_SoapBar" model="@Model[1]" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">The range</p>
+            <h2>Four soaps, four rituals</h2>
+            <p class="muted">Pick the bar that suits your skin and your mood.</p>
+        </div>
+        <div class="grid grid-4">
+            @foreach (var p in Model)
+            {
+                <partial name="_ProductCard" model="p" />
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Why Amba</p>
+            <h2>Simple, honest, herbal</h2>
+        </div>
+        <div class="grid grid-3">
+            <div class="feature">
+                <div class="feature-icon">1</div>
+                <h3>Rooted in tradition</h3>
+                <p>Formulations inspired by classical Ayurvedic ingredients that have been used in Indian bathing rituals for generations.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">2</div>
+                <h3>Kind to skin</h3>
+                <p>Rich in plant oils and butters for a creamy lather that cleans without leaving skin feeling tight.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">3</div>
+                <h3>Made with care</h3>
+                <p>Crafted in small batches, with thoughtfully chosen botanicals and minimal packaging.</p>
+            </div>
+        </div>
+        <p class="fineprint">*Free from sodium lauryl sulphate. Individual results vary.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cta">
+        <h2>Treat yourself to a herbal bath</h2>
+        <p>Order any three soaps and enjoy free shipping above Rs. @CartService.FreeShippingAbove.ToString("0").</p>
+        <a class="btn" asp-controller="Products" asp-action="Index">Browse all soaps</a>
+    </div>
+</section>

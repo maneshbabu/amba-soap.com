@@ -1,0 +1,77 @@
+@model Product
+@{
+    ViewData["Title"] = $"{Model.Variant} Soap";
+    var related = (IReadOnlyList<Product>)ViewData["Related"]!;
+}
+
+<section class="section">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> /
+            <a asp-controller="Products" asp-action="Index">Our Soaps</a> /
+            <span>@Model.Variant</span>
+        </nav>
+
+        <div class="detail">
+            <div class="detail-media">
+                <partial name="_SoapBar" model="@Model" />
+            </div>
+
+            <div class="detail-info">
+                <p class="eyebrow">@Model.Tagline</p>
+                <h1>@Model.Name</h1>
+                <h2 class="variant">@Model.Variant</h2>
+                <p class="price price-lg">Rs. @Model.Price.ToString("0") <small>/ @Model.Weight bar</small></p>
+                <p>@Model.Description</p>
+
+                <dl class="facts">
+                    <div><dt>Best for</dt><dd>@Model.SkinType</dd></div>
+                    <div><dt>Net weight</dt><dd>@Model.Weight</dd></div>
+                </dl>
+
+                <form asp-controller="Cart" asp-action="Add" method="post" class="buy">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <label class="qty">
+                        <span>Quantity</span>
+                        <input type="number" name="quantity" value="1" min="1" max="20" />
+                    </label>
+                    <button type="submit" class="btn">Add to cart</button>
+                </form>
+
+                <div class="tabs">
+                    <h3>Key ingredients</h3>
+                    <ul class="chips">
+                        @foreach (var i in Model.KeyIngredients)
+                        {
+                            <li>@i</li>
+                        }
+                    </ul>
+
+                    <h3>Why you'll love it</h3>
+                    <ul class="check">
+                        @foreach (var b in Model.Benefits)
+                        {
+                            <li>@b</li>
+                        }
+                    </ul>
+
+                    <h3>How to use</h3>
+                    <p>@Model.HowToUse</p>
+                    <p class="fineprint">For external use only. Avoid contact with eyes. Do a patch test before first use.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="container">
+        <div class="section-head"><h2>You may also like</h2></div>
+        <div class="grid grid-3">
+            @foreach (var p in related)
+            {
+                <partial name="_ProductCard" model="p" />
+            }
+        </div>
+    </div>
+</section>

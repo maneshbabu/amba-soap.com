@@ -1,0 +1,90 @@
+@inject ICartService Cart
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    string Active(string c, string? a = null) =>
+        controller == c && (a == null || action == a) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Amba Ayurvedic Bath Soap - handcrafted herbal bathing bars inspired by Ayurveda." />
+    <title>@ViewData["Title"] | Amba Ayurvedic Bath Soap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="topbar">Free shipping on orders above Rs. @CartService.FreeShippingAbove.ToString("0") &nbsp;|&nbsp; Cash on Delivery available</div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Amba Ayurvedic Bath Soap - home">
+                <svg class="brand-leaf" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M20 4C9 8 5 20 8 31c10 1 21-3 25-14 1-5 0-9-1-12-4-2-8-2-12-1z" fill="currentColor" opacity=".18"/>
+                    <path d="M8 31C14 22 20 16 31 8M20 20v-8M17 24l-7-3M22 17l7 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-text">
+                    <strong>Amba</strong>
+                    <small>Ayurvedic Bath Soap</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <a class="@Active("Home", "Index")" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="@Active("Products")" asp-controller="Products" asp-action="Index">Our Soaps</a>
+                <a class="@Active("Home", "Ingredients")" asp-controller="Home" asp-action="Ingredients">Ingredients</a>
+                <a class="@Active("Home", "About")" asp-controller="Home" asp-action="About">Our Story</a>
+                <a class="@Active("Contact")" asp-controller="Contact" asp-action="Index">Contact</a>
+                <a class="cart-link @Active("Cart")" asp-controller="Cart" asp-action="Index">
+                    Cart <span class="cart-badge">@Cart.Count</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    @if (TempData["Toast"] is string toast)
+    {
+        <div class="toast" role="status">@toast</div>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Amba Ayurvedic Bath Soap</h4>
+                <p>Herbal bathing bars inspired by the wisdom of Ayurveda. Made in small batches with plant oils and botanicals.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a asp-controller="Products" asp-action="Index">Our Soaps</a></li>
+                    <li><a asp-controller="Home" asp-action="Ingredients">Ingredients</a></li>
+                    <li><a asp-controller="Home" asp-action="About">Our Story</a></li>
+                    <li><a asp-controller="Contact" asp-action="Index">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>care@ambasoap.example<br />+91 90000 00000<br />Mon - Sat, 9:30 am - 6:00 pm</p>
+            </div>
+        </div>
+        <div class="container footer-note">
+            <p>&copy; @DateTime.Now.Year Amba Ayurvedic Bath Soap. Cosmetic soap for external use only. Not a medicine; it is not intended to diagnose, treat or cure any condition. Do a patch test before first use.</p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
